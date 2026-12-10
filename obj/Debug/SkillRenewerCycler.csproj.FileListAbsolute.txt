@@ -1,0 +1,9 @@
+D:\SkillCycler\obj\Debug\SkillRenewerCycler.csproj.AssemblyReference.cache
+D:\SkillCycler\obj\Debug\MyPluginInfo.cs
+D:\SkillCycler\obj\Debug\SkillRenewerCycler.GeneratedMSBuildEditorConfig.editorconfig
+D:\SkillCycler\obj\Debug\SkillRenewerCycler.csproj.CoreCompileInputs.cache
+D:\SkillCycler\Release\SkillRenewerCycler.deps.json
+D:\SkillCycler\Release\SkillRenewerCycler.dll
+D:\SkillCycler\obj\Debug\SkillRenewerCycler.dll
+D:\SkillCycler\obj\Debug\refint\SkillRenewerCycler.dll
+D:\SkillCycler\obj\Debug\ref\SkillRenewerCycler.dll

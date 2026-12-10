@@ -1,0 +1,69 @@
+<Project Sdk="Microsoft.NET.Sdk">
+	<PropertyGroup>
+		<OutputType>Library</OutputType>
+		<PlatformTarget>x64</PlatformTarget>
+		<AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+		<CopyLocalLockFileAssemblies>true</CopyLocalLockFileAssemblies>
+		<GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+		<AllowedReferenceRelatedFileExtensions>none</AllowedReferenceRelatedFileExtensions>
+		<DebugSymbols>true</DebugSymbols>
+		<LangVersion>10.0</LangVersion>
+		<IsPublishable>True</IsPublishable>
+		<TargetFramework>net6.0</TargetFramework>
+		<Platforms>x64</Platforms>
+		<Configurations>BIE</Configurations>
+		<RunAnalyzersDuringBuild>False</RunAnalyzersDuringBuild>
+		<OutputPath>.\Release</OutputPath>
+		<NoWarn>1701;1702;2211;CA2211;IDE1006;IDE0060</NoWarn>
+		<DebugType>none</DebugType>
+		<RootNamespace>SkillRenewerCycler</RootNamespace>
+		<AssemblyName>SkillRenewerCycler</AssemblyName>
+		<Product>SkillRenewerCycler</Product>
+		<Version>1.0.0</Version>
+		<AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+		<LangVersion>latest</LangVersion>
+		<RestoreAdditionalProjectSources>
+			https://api.nuget.org/v3/index.json;
+			https://nuget.bepinex.dev/v3/index.json;
+			https://nuget.samboy.dev/v3/index.json
+		</RestoreAdditionalProjectSources>
+		<!--LimbusCompanyFolder>D:\Zwei</LimbusCompanyFolder-->
+	</PropertyGroup>
+
+	<ItemGroup>
+		<PackageReference Include="BepInEx.Unity.IL2CPP" Version="6.0.0-be.*" IncludeAssets="compile" />
+		<PackageReference Include="BepInEx.PluginInfoProps" Version="2.*" />
+		<!-- <PackageReference Include="System.Runtime.CompilerServices.IsUnmanagedAttribute" Version="6.1.2" /> -->
+	</ItemGroup>
+
+	<!-- ~~~~~ ASSEMBLY REFERENCES ~~~~~ -->
+	<!-- BepinEx -->
+	<ItemGroup>
+		<Reference Include="$(LimbusCompanyFolder)\BepInEx\core\*.dll">
+			<HintPath>%(Identity)</HintPath>
+			<Private>false</Private>
+		</Reference>
+		<Reference Include="$(LimbusCompanyFolder)\BepInEx\interop\*.dll" Exclude="$(LimbusCompanyFolder)\BepInEx\interop\Newtonsoft.Json.dll">
+			<HintPath>%(Identity)</HintPath>
+			<Private>false</Private>
+		</Reference>
+		<Reference Include="$(LimbusCompanyFolder)\BepInEx\plugins\Lethe.dll">
+			<HintPath>%(Identity)</HintPath>
+			<Private>false</Private>
+		</Reference>
+		<Reference Include="$(LimbusCompanyFolder)\BepInEx\plugins\ModularSkillScripts.dll">
+			<HintPath>%(Identity)</HintPath>
+			<Private>false</Private>
+		</Reference>
+		<Reference Include="$(LimbusCompanyFolder)\BepInEx\plugins\motions.dll">
+			<HintPath>%(Identity)</HintPath>
+			<Private>false</Private>
+		</Reference>
+	</ItemGroup>
+
+	<!-- ~~~~~ Copy to game folder on build ~~~~~ -->
+	<Target Name="CopyToGame" AfterTargets="build">
+		<Message Text="Copying SkillCycler.dll to game..." Importance="high" />
+		<Copy SourceFiles="$(OutputPath)$(AssemblyName).dll" DestinationFiles="$(LimbusCompanyFolder)\BepInEx\plugins\$(AssemblyName).dll" />
+	</Target>
+</Project>
