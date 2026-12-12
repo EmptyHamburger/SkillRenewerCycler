@@ -1,17 +1,17 @@
 {
   "format": 1,
   "restore": {
-    "D:\\SkillCycler\\SkillRenewerCycler.csproj": {}
+    "D:\\SkillRenewerCycler\\SkillRenewerCycler.csproj": {}
   },
   "projects": {
-    "D:\\SkillCycler\\SkillRenewerCycler.csproj": {
+    "D:\\SkillRenewerCycler\\SkillRenewerCycler.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "D:\\SkillCycler\\SkillRenewerCycler.csproj",
+        "projectUniqueName": "D:\\SkillRenewerCycler\\SkillRenewerCycler.csproj",
         "projectName": "SkillRenewerCycler",
-        "projectPath": "D:\\SkillCycler\\SkillRenewerCycler.csproj",
+        "projectPath": "D:\\SkillRenewerCycler\\SkillRenewerCycler.csproj",
         "packagesPath": "C:\\Users\\bshan\\.nuget\\packages\\",
-        "outputPath": "D:\\SkillCycler\\obj\\",
+        "outputPath": "D:\\SkillRenewerCycler\\obj\\",
         "projectStyle": "PackageReference",
         "configFilePaths": [
           "C:\\Users\\bshan\\AppData\\Roaming\\NuGet\\NuGet.Config"

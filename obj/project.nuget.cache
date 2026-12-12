@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "dgSpecHash": "BCa1tM7GOJc=",
+  "dgSpecHash": "gBgGDzi37p8=",
   "success": true,
-  "projectFilePath": "D:\\SkillCycler\\SkillRenewerCycler.csproj",
+  "projectFilePath": "D:\\SkillRenewerCycler\\SkillRenewerCycler.csproj",
   "expectedPackageFiles": [
     "C:\\Users\\bshan\\.nuget\\packages\\asmresolver\\6.0.0-beta.5\\asmresolver.6.0.0-beta.5.nupkg.sha512",
     "C:\\Users\\bshan\\.nuget\\packages\\asmresolver.dotnet\\6.0.0-beta.5\\asmresolver.dotnet.6.0.0-beta.5.nupkg.sha512",

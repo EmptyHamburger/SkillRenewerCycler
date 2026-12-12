@@ -37,6 +37,7 @@ public class SkillRenewerCycler : BasePlugin
     public static ManualLogSource Logger;
 
     public static ConfigEntry<int> SkillAmount;
+    public static ConfigEntry<KeyCode> KeyInput;
 
     public override void Load()
     {
@@ -47,11 +48,12 @@ public class SkillRenewerCycler : BasePlugin
         harmony.PatchAll(typeof(SkillCyclerPatches));
 
         SkillAmount = Config.Bind("Settings", "SkillAmount", 0, "Valid values: any integer >= 3 (if <= 3, this value will be set to 0). Maximum skill amount you can cycle in a skill slot. If this value is <= 3 then the skill slot will delete the bottom skill and keep getting the next skill in queue (NO CYCLING AT ALL)");
+        KeyInput = Config.Bind("Settings", "CycleUpHoldKey", KeyCode.LeftShift, "Hold this key then middle click to cycle the other way (cycle up)");
 
         Logger.LogMessage("Skill Renewer/Cycler Loaded!");
     }
 
-    public static void SkillCyclerPush(NewOperationPortraitSlot opSlot)
+    public static void SkillCyclerPush(NewOperationPortraitSlot opSlot, bool isDown)
     {
         SinActionModel sam = opSlot?._sinActionSlot?._sinAction;
         if (sam == null) return;
@@ -73,14 +75,28 @@ public class SkillRenewerCycler : BasePlugin
             }
         }
 
-        UnitSinModel firstSin = currentSinList[0];
-        currentSinList.RemoveAt(0);
-        currentSinList.Add(sam.readySin);
-        if (maxAmount != 0) readySinList.Add(firstSin);
-        if (readySinList._size == 0) readySinList.Add(sam.DequeueSin());
-        UnitSinModel firstReadySin = readySinList[0];
-        readySinList.RemoveAt(0);
-        sam.readySin = firstReadySin;
+        if (isDown)
+        {
+            UnitSinModel firstSin = currentSinList[0];
+            currentSinList.RemoveAt(0);
+            currentSinList.Add(sam.readySin);
+            if (maxAmount != 0) readySinList.Add(firstSin);
+            if (readySinList._size == 0) readySinList.Add(sam.DequeueSin());
+            UnitSinModel firstReadySin = readySinList[0];
+            readySinList.RemoveAt(0);
+            sam.readySin = firstReadySin;
+        }
+        else
+        {
+            if (readySinList._size == 0) readySinList.Add(sam.DequeueSin());
+            UnitSinModel lastReadySin = readySinList[readySinList._size - 1];
+            UnitSinModel topSin = currentSinList[1];
+            currentSinList.RemoveAt(1);
+            readySinList.RemoveAt(readySinList._size - 1);
+            currentSinList.Insert(0, lastReadySin);
+            readySinList.Insert(0, sam.readySin);
+            sam.readySin = topSin;
+        }
 
         var controller = SingletonBehavior<BattleUIRoot>.Instance.NewOperationController;
 
@@ -118,7 +134,7 @@ public class SkillRenewerCycler : BasePlugin
             {
                 try
                 {
-                    SkillCyclerPush(__instance);
+                    if (Input.GetKeyInt(KeyInput.Value)) SkillCyclerPush(__instance, false); else SkillCyclerPush(__instance, true);
                 }
                 catch (Exception ex)
                 {
