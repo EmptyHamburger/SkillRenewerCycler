@@ -30,7 +30,7 @@ public class SkillRenewerCycler : BasePlugin
 {
     public const string GUID = $"{AUTHOR}.{NAME}";
     public const string NAME = "SkillRenewerCycler";
-    public const string VERSION = "1.0.0";
+    public const string VERSION = "1.1.0";
     public const string AUTHOR = "MT";
 
     public static SkillRenewerCycler Instance;
